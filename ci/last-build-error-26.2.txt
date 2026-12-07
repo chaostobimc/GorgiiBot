@@ -1,0 +1,145 @@
+# Build-Fehler MC 26.2
+
+```
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:93: error: incompatible types: String cannot be converted to Category
+                  InputConstants.Type.KEYSYM, 71, "category.gorgiibot"));
+                                                  ^
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:10: error: cannot find symbol
+  import net.minecraft.client.gui.GuiGraphics;
+                                 ^
+    symbol:   class GuiGraphics
+    location: package net.minecraft.client.gui
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:16: error: cannot find symbol
+  import net.minecraft.resources.ResourceLocation;
+                                ^
+    symbol:   class ResourceLocation
+    location: package net.minecraft.resources
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:44: error: cannot find symbol
+      public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+                         ^
+    symbol:   class GuiGraphics
+    location: class Probe
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:49: error: cannot find symbol
+          graphics.blit(ResourceLocation.fromNamespaceAndPath("a", "b"), 0, 0, 0, 0, 1, 1, 1, 1);
+                        ^
+    symbol:   variable ResourceLocation
+    location: class Probe
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:80: error: cannot find symbol
+          ResourceLocation id = ResourceLocation.fromNamespaceAndPath("gorgiibot", "probe");
+          ^
+    symbol:   class ResourceLocation
+    location: class Probe
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:80: error: cannot find symbol
+          ResourceLocation id = ResourceLocation.fromNamespaceAndPath("gorgiibot", "probe");
+                                ^
+    symbol:   variable ResourceLocation
+    location: class Probe
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:92: error: cannot find symbol
+          KeyMapping mapping = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.gorgiibot.giveaway",
+                               ^
+    symbol:   variable KeyBindingHelper
+    location: class Probe
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:43: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:63: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:76: error: cannot find symbol
+          image.setPixelRGBA(0, 0, 0xFFFFFFFF);
+               ^
+    symbol:   method setPixelRGBA(int,int,int)
+    location: variable image of type NativeImage
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:77: error: cannot find symbol
+          int color = image.getPixelRGBA(0, 0, 0);
+                           ^
+    symbol:   method getPixelRGBA(int,int,int)
+    location: variable image of type NativeImage
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:7: error: package net.fabricmc.fabric.api.client.keybinding.v1 does not exist
+  import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+                                                     ^
+
+--- Fehlerzeilen ---
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:7: error: package net.fabricmc.fabric.api.client.keybinding.v1 does not exist
+                                                   ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:10: error: cannot find symbol
+                               ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:16: error: cannot find symbol
+                              ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:44: error: cannot find symbol
+                       ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:43: error: method does not override or implement a method from a supertype
+    ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:49: error: cannot find symbol
+                      ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:63: error: method does not override or implement a method from a supertype
+    ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:76: error: cannot find symbol
+             ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:77: error: cannot find symbol
+                         ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:80: error: cannot find symbol
+        ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:80: error: cannot find symbol
+                              ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:93: error: incompatible types: String cannot be converted to Category
+                                                ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:92: error: cannot find symbol
+                             ^
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:93: error: incompatible types: String cannot be converted to Category
+                                                  ^
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:10: error: cannot find symbol
+                                 ^
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:16: error: cannot find symbol
+                                ^
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:44: error: cannot find symbol
+                         ^
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:49: error: cannot find symbol
+                        ^
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:80: error: cannot find symbol
+          ^
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:80: error: cannot find symbol
+                                ^
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:92: error: cannot find symbol
+                               ^
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:43: error: method does not override or implement a method from a supertype
+      ^
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:63: error: method does not override or implement a method from a supertype
+      ^
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:76: error: cannot find symbol
+               ^
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:77: error: cannot find symbol
+                           ^
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:7: error: package net.fabricmc.fabric.api.client.keybinding.v1 does not exist
+                                                     ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:7: error: package net.fabricmc.fabric.api.client.keybinding.v1 does not exist
+                                                   ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:10: error: cannot find symbol
+                               ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:16: error: cannot find symbol
+                              ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:44: error: cannot find symbol
+                       ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:43: error: method does not override or implement a method from a supertype
+    ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:49: error: cannot find symbol
+                      ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:63: error: method does not override or implement a method from a supertype
+    ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:76: error: cannot find symbol
+             ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:77: error: cannot find symbol
+                         ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:80: error: cannot find symbol
+        ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:80: error: cannot find symbol
+                              ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:93: error: incompatible types: String cannot be converted to Category
+                                                ^
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot26/Probe.java:92: error: cannot find symbol
+                             ^
+```
