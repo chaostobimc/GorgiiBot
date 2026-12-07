@@ -1,0 +1,77 @@
+name: API-Info
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['**']
+    paths:
+      - '.github/workflows/api-info.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  dump:
+    name: API-Dump (MC ${{ matrix.mc }})
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mc: '26.3'
+            dir: 'mod26'
+            args: '-Pmc=26.3'
+          - mc: '26.2'
+            dir: 'mod26'
+            args: '-Pmc=26.2'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Gradle cachen
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ matrix.dir }}-${{ hashFiles(format('{0}/gradle.properties', matrix.dir), format('{0}/gradle/wrapper/gradle-wrapper.properties', matrix.dir)) }}
+          restore-keys: gradle-${{ matrix.dir }}-
+
+      - name: Abhängigkeiten auflösen
+        working-directory: ${{ matrix.dir }}
+        run: |
+          chmod +x gradlew
+          ./gradlew classes --no-daemon ${{ matrix.args }} > "$GITHUB_WORKSPACE/resolve.log" 2>&1 || tail -n 60 "$GITHUB_WORKSPACE/resolve.log"
+
+      - name: API-Dump schreiben
+        continue-on-error: true
+        run: |
+          set +e
+          mkdir -p ci
+          CP=$(find ~/.gradle/caches "${{ matrix.dir }}/.gradle" -name '*.jar' 2>/dev/null | grep -v sources | tr '\n' ':')
+          OUT="ci/api-${{ matrix.mc }}.txt"
+          echo "# MC ${{ matrix.mc }}" > "$OUT"
+          echo "## Jars im Cache" >> "$OUT"
+          echo "$CP" | tr ':' '\n' | grep -E 'minecraft|client' | head -n 20 >> "$OUT"
+          for cls in net.minecraft.client.Minecraft net.minecraft.client.gui.screens.Screen \
+                     net.minecraft.client.gui.GuiGraphicsExtractor com.mojang.blaze3d.platform.InputConstants \
+                     net.minecraft.client.gui.Font net.minecraft.client.gui.components.AbstractWidget ; do
+            echo "### $cls" >> "$OUT"
+            javap -public -classpath "$CP" "$cls" >> "$OUT" 2>&1
+            echo >> "$OUT"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ci
+          git commit -m "ci: API-Dump MC ${{ matrix.mc }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash || true
+            git push && break || sleep 6
+          done || exit 0
