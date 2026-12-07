@@ -11,9 +11,8 @@ permissions:
 
 jobs:
   build:
-    name: Build (MC ${{ matrix.mc }}${{ matrix.experimental && ' – Port in Arbeit' || '' }})
+    name: Build (MC ${{ matrix.mc }})
     runs-on: ubuntu-latest
-    continue-on-error: ${{ matrix.experimental == true }}
     strategy:
       fail-fast: false
       matrix:
@@ -23,19 +22,16 @@ jobs:
             java: '21'
             dir: 'mod'
             args: ''
-          # 26.x ist deobfuskiert und hat eine neue GUI-Render-API
-          # (GuiGraphicsExtractor statt GuiGraphics). Der Port läuft noch:
-          # diese beiden Jobs dürfen fehlschlagen, ohne das Release zu blockieren.
+          # 26.x ist deobfuskiert (Mojang-Namen, Loom ohne Remapping).
+          # Quellen liegen in mod26/, Begruendung in mod26/PORTING.md.
           - mc: '26.3'
             java: '25'
             dir: 'mod26'
             args: '-Pmc=26.3'
-            experimental: true
           - mc: '26.2'
             java: '25'
             dir: 'mod26'
             args: '-Pmc=26.2'
-            experimental: true
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -72,7 +68,7 @@ jobs:
           exit $status
 
       - name: Fehler-Log ablegen
-        if: failure() || matrix.experimental == true
+        if: failure()
         run: |
           mkdir -p ci
           {
@@ -89,51 +85,6 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add ci
           git commit -m "ci: Build-Fehler MC ${{ matrix.mc }} [skip ci]" || exit 0
-          for i in 1 2 3 4 5; do
-            git pull --rebase --autostash || true
-            git push && break || sleep 6
-          done || exit 0
-
-      - name: API-Info (nur bei Fehlschlag)
-        if: failure() || matrix.experimental == true
-        continue-on-error: true
-        run: |
-          set +e
-          OUT="ci/api-${{ matrix.mc }}.txt"
-          {
-            echo "# MC ${{ matrix.mc }} – Klassen im Spiel-Jar"
-            for jar in $(find ~/.gradle/caches "${{ matrix.dir }}/.gradle" -name '*minecraft*.jar' 2>/dev/null | grep -v sources | head -3); do
-              echo
-              echo "## $(basename "$jar")"
-              unzip -l "$jar" 2>/dev/null | awk '{print $4}' | grep '\.class$' | grep -E \
-                '^net/minecraft/client/gui/[A-Za-z]+\.class$|^net/minecraft/client/gui/(screens|components|render)/[A-Za-z]+\.class$|^net/minecraft/client/gui/render/state/[A-Za-z]+\.class$|^net/minecraft/resources/[A-Za-z]+\.class$|^net/minecraft/client/renderer/texture/[A-Za-z]*Texture[A-Za-z]*\.class$|^net/minecraft/client/KeyMapping\.class$|^com/mojang/blaze3d/platform/(InputConstants|NativeImage)[A-Za-z$]*\.class$|^net/minecraft/network/chat/Component\.class$|^net/minecraft/sounds/[A-Za-z]+\.class$|^net/minecraft/client/gui/Font\.class$' \
-                | head -120
-            done
-            echo
-            echo "## Klassen mit 'Graphics' oder 'RenderState'"
-            for jar in $(find ~/.gradle/caches "${{ matrix.dir }}/.gradle" -name 'minecraft-client*.jar' 2>/dev/null | head -1); do
-              unzip -l "$jar" | awk '{print $4}' | grep '\.class$' | grep -E 'Graphics|RenderState|render/state' | head -60
-              echo
-              echo "## javap"
-              CP=$(find ~/.gradle/caches "${{ matrix.dir }}/.gradle" -name '*.jar' 2>/dev/null | grep -v sources | tr '\n' ':')
-              for cls in com.mojang.blaze3d.platform.InputConstants net.minecraft.client.KeyMapping \
-                         net.minecraft.client.KeyMapping\$Category net.minecraft.client.Minecraft \
-                         net.minecraft.client.gui.GuiGraphicsExtractor net.minecraft.client.gui.Font \
-                         net.minecraft.client.gui.screens.Screen net.minecraft.client.gui.components.EditBox \
-                         net.minecraft.client.gui.components.Button com.mojang.blaze3d.platform.NativeImage ; do
-                echo "### $cls"
-                javap -public -classpath "$CP" "$cls" 2>&1 | head -120
-              done
-              echo "### Fabric-API: Keymapping"
-              for j in $(find ~/.gradle/caches -name 'fabric-api*.jar' -o -name 'fabric-key*.jar' 2>/dev/null | head -8); do
-                echo "-- $(basename "$j")"
-                unzip -l "$j" 2>/dev/null | awk '{print $4}' | grep -iE 'keymapping|keybinding|ClientCommands\.class' | head -12
-              done
-          } > "$OUT"
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ci
-          git commit -m "ci: API-Info MC ${{ matrix.mc }} [skip ci]" || exit 0
           for i in 1 2 3 4 5; do
             git pull --rebase --autostash || true
             git push && break || sleep 6
@@ -193,7 +144,9 @@ jobs:
 
             | Datei | Minecraft |
             | --- | --- |
-            | `gorgiibot-*.jar` | siehe Suffix `+mc<Version>` |
+            | `gorgiibot-<version>+mc1.21.11.jar` | 1.21.11 |
+            | `gorgiibot-<version>+mc26.2.jar` | 26.2 |
+            | `gorgiibot-<version>+mc26.3.jar` | 26.3 |
 
             Installation: Fabric Loader + Fabric API für die passende
             Minecraft-Version installieren, Jar in den `mods`-Ordner legen.

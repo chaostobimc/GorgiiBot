@@ -23,7 +23,7 @@ cd mod
 gradlew.bat build      # Windows
 ```
 
-Die fertige Mod-Datei liegt danach in `mod/build/libs/gorgiibot-1.1.0.jar`.
+Die fertige Mod-Datei liegt danach in `mod/build/libs/gorgiibot-<Modversion>+mc1.21.11.jar`.
 Beim ersten Bau lädt Gradle automatisch Minecraft, Mappings und Fabric API
 herunter (Internet nötig, dauert ein paar Minuten).
 
@@ -35,8 +35,11 @@ Jeder Push baut die Mod über GitHub Actions und legt sie unter **Releases** ab.
 Die Dateinamen enden mit der Minecraft-Version:
 
 - `gorgiibot-<Modversion>+mc1.21.11.jar` – für Minecraft **1.21.11**
-- `gorgiibot-<Modversion>+mc26.2.jar` / `...+mc26.3.jar` – für **26.2 / 26.3**
-  (in Arbeit, siehe `mod26/PORTING.md`)
+- `gorgiibot-<Modversion>+mc26.2.jar` – für **26.2**
+- `gorgiibot-<Modversion>+mc26.3.jar` – für **26.3**
+
+26.x wird aus `mod26/` gebaut (Mojang-Namen, Loom ohne Remapping).
+Hintergrund und API-Unterschiede stehen in `mod26/PORTING.md`.
 
 ## Profilbilder ohne Rate-Limit
 
@@ -49,9 +52,9 @@ Die Dateinamen enden mit der Minecraft-Version:
 
 ## Installieren
 
-1. Fabric Loader für 1.21.11 installieren (https://fabricmc.net/use/).
-2. Fabric API für 1.21.11 in den `mods`-Ordner legen.
-3. `gorgiibot-1.1.0.jar` in den `mods`-Ordner legen.
+1. Fabric Loader für die passende Minecraft-Version installieren (https://fabricmc.net/use/).
+2. Fabric API für dieselbe Version in den `mods`-Ordner legen.
+3. Das Jar mit dem passenden `+mc<Version>`-Suffix in den `mods`-Ordner legen.
 4. Spiel starten – fertig.
 
 ## Benutzung

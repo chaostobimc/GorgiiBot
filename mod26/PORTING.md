@@ -1,31 +1,38 @@
-# Port auf Minecraft 26.2 / 26.3 – Stand und Fahrplan
+# Port auf Minecraft 26.2 / 26.3
 
-## Warum das ein eigener Port ist
+Der Port ist fertig: `mod26/` baut dieselbe Mod für 26.2 und 26.3. Beide Jars
+werden im selben Release wie die 1.21.11-Version veröffentlicht.
 
-Seit **26.1** ist Minecraft **nicht mehr obfuskiert**. Damit gilt (Fabric-Doku,
-Mojang-Ankündigung vom 2.12.2025):
+## Warum das ein eigenes Projekt ist
 
-- **Yarn existiert für 26.x nicht mehr** (letzter Stand: `1.21.11+build.6`),
-  Ebenso kein `client_mappings`-Download. Es gibt also nichts zu remappen.
-- Loom braucht die **Plugin-ID `net.fabricmc.fabric-loom`** (ohne Remapping)
-  statt `net.fabricmc.fabric-loom-remap`. `modImplementation` → `implementation`,
+Seit **26.1** ist Minecraft **nicht mehr obfuskiert**:
+
+- **Yarn gibt es für 26.x nicht** (letzter Stand `1.21.11+build.6`), es gibt
+  also nichts zu remappen.
+- Loom läuft als **`net.fabricmc.fabric-loom`** (ohne Remapping) statt
+  `net.fabricmc.fabric-loom-remap`. `modImplementation` → `implementation`,
   `remapJar` → `jar`.
-- Der Code muss gegen **Mojang-Namen** geschrieben sein – und 26.x hat
-  zusätzlich die **GUI-Render-API umgebaut**.
+- Der Code muss gegen **Mojang-Namen** geschrieben sein, und 26.x hat
+  zusätzlich die **GUI-Render-API** umgebaut.
 
-Deshalb liegt der 26.x-Code in einem eigenen Gradle-Projekt (`mod26/`), während
-`mod/` unverändert 1.21.11 (Yarn) baut.
+`mod/` bleibt unverändert der 1.21.11-Bau (Yarn, Java 21). `mod26/` nutzt
+Java 25, Loom 1.18.2, Gradle 9.7.1 und wählt die Version per `-Pmc=26.2`
+oder `-Pmc=26.3` (Standard 26.3).
 
-## Build-Stand
+## Stand
 
 | | Status |
 | --- | --- |
-| Gradle-Projekt `mod26/` | fertig (Loom 1.18.2, Gradle 9.7.1, Java 25) |
-| Versionen `-Pmc=26.2` / `-Pmc=26.3` | fertig (Fabric API 0.160.0+26.2 / 0.161.0+26.3) |
-| CI-Jobs (experimentell, blockieren das Release nicht) | fertig |
-| Quellcode-Port | **offen** |
+| Gradle-Projekt `mod26/` | fertig |
+| Quellcode-Port (`com.gorgiibot.**`) | fertig, kompiliert gegen 26.2 und 26.3 |
+| CI-Jobs | fertig, normale Jobs ohne `continue-on-error` |
+| Release | `+mc26.2.jar` und `+mc26.3.jar` liegen bei |
 
-## Verifizierte API (aus dem 26.3-Client-Jar, per `javap`)
+Was der Port **nicht** leisten kann: ein echter Spielstart-Test. Im CI wird
+nur kompiliert (kein OpenGL). Verhalten im Spiel ist deshalb nicht automatisch
+abgesichert.
+
+## API-Unterschiede (aus `javap` auf die 26.2/26.3-Jars)
 
 ### Screen / Widgets
 
@@ -34,14 +41,27 @@ Deshalb liegt der 26.x-Code in einem eigenen Gradle-Projekt (`mod26/`), während
 | `net.minecraft.client.gui.screen.Screen` | `net.minecraft.client.gui.screens.Screen` |
 | `render(DrawContext, int, int, float)` | `extractRenderState(GuiGraphicsExtractor, int, int, float)` |
 | `shouldPause()` | `isPauseScreen()` |
-| `addDrawableChild(w)` | `addRenderableWidget(w)` |
-| `textRenderer` | `getFont()` |
+| `addDrawableChild(w)` / `clearChildren()` | `addRenderableWidget(w)` / `clearWidgets()` |
+| `textRenderer` | `getFont()` (`net.minecraft.client.gui.Font`) |
+| `client` (Screen-Feld) | `minecraft` |
 | `ButtonWidget` + `.dimensions(x,y,w,h)` | `Button` + `.builder(Component, OnPress).bounds(x,y,w,h)` |
 | `TextFieldWidget(font, x,y,w,h, Text)` | `EditBox(font, x,y,w,h, Component)` |
-| `setText` / `setPlaceholder` | `setValue` / `setHint(Component)` bzw. `setSuggestion(String)` |
-| `text` (Yarn) | `net.minecraft.network.chat.Component` |
-| `Identifier` (`net.minecraft.util`) | `net.minecraft.resources.Identifier`, `of(...)` → `fromNamespaceAndPath(ns, path)` |
+| `setText` / `setPlaceholder` | `setValue` / `setHint(Component)`, `setSuggestion(String)` |
+| `setChangedListener` | `setResponder` |
+| `Text` (`net.minecraft.text`) | `net.minecraft.network.chat.Component` |
+| `Identifier` (`net.minecraft.util`) | `net.minecraft.resources.Identifier` |
+| `Identifier.of(ns, path)` / `ofVanilla(...)` | `fromNamespaceAndPath(ns, path)` / `withDefaultNamespace(...)` |
 | `MinecraftClient` | `net.minecraft.client.Minecraft` |
+
+### Bildschirm öffnen
+
+`Minecraft.setScreen(...)` und das Feld `screen` gibt es nicht mehr.
+
+| 1.21.11 | 26.x |
+| --- | --- |
+| `client.setScreen(s)` | `client.gui.setScreen(s)` |
+| `client.currentScreen` | `client.gui.screen()` |
+| – | `Minecraft.setScreenAndShow(s)` (sofort ein Frame, kann flackern) |
 
 ### Zeichnen: `DrawContext` → `GuiGraphicsExtractor`
 
@@ -51,10 +71,10 @@ Deshalb liegt der 26.x-Code in einem eigenen Gradle-Projekt (`mod26/`), während
 | `context.fillGradient(...)` | `graphics.fillGradient(...)` |
 | `context.drawText(font, s, x, y, color, shadow)` | `graphics.text(font, s, x, y, color, shadow)` |
 | zentriert | `graphics.centeredText(font, s, centerX, y, color)` |
-| `context.drawTexture(RenderPipeline, id, x, y, u, v, w, h, texW, texH, ...)` | `graphics.blit(RenderPipeline, id, x, y, u, v, w, h, ...)` |
+| `context.drawTexture(pipeline, id, x, y, u, v, w, h, rw, rh, tw, th)` | `graphics.blit(pipeline, id, x, y, u, v, w, h, rw, rh, tw, th)` – **die 12-Argumente-Variante**; die kurze 10-Argumente-Variante skaliert nicht |
 | `context.getMatrices()` | `graphics.pose()` (`Matrix3x2fStack`, gleiche Methoden) |
 | `enableScissor` / `disableScissor` | gleich |
-| `RenderPipelines.GUI_TEXTURED` | Pipeline-Paket umgezogen (`com.mojang.renderpearl.api.pipeline.*`) – genaue Konstante noch zu prüfen |
+| `RenderPipelines.GUI_TEXTURED` (`net.minecraft.client.gl`) | `net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED` |
 | `font.getWidth(s)` | `font.width(s)` |
 | `font.trimToWidth(s, w)` | `font.plainSubstrByWidth(s, w)` |
 
@@ -62,29 +82,30 @@ Deshalb liegt der 26.x-Code in einem eigenen Gradle-Projekt (`mod26/`), während
 
 | Yarn | 26.x |
 | --- | --- |
-| `net.minecraft.client.texture.NativeImage` | `com.mojang.blaze3d.platform.NativeImage` (gleiche Methoden, `setColorArgb` → `setPixelRGBA`) |
+| `net.minecraft.client.texture.NativeImage` | `com.mojang.blaze3d.platform.NativeImage` |
+| `setColorArgb(x, y, c)` / `getColorArgb(x, y)` | `setPixel(x, y, c)` / `getPixel(x, y)` (ARGB), zusätzlich `setPixelABGR` |
 | `NativeImageBackedTexture(Supplier, image)` | `DynamicTexture(Supplier, image)` |
 | `textureManager.registerTexture(id, t)` | `register(id, t)` |
 | `textureManager.destroyTexture(id)` | `release(id)` |
-| `DynamicTexture.upload()` | gleich |
+| `texture.upload()` | gleich |
 
-### Sound / Keybinding / Commands (noch zu prüfen)
+### Sound, Tasten, Befehle
 
-- `PositionedSoundInstance.ui(event, pitch)` → `SimpleSoundInstance.forUI(...)`
-- `SoundEvent.of(id)` → `SoundEvent.createVariableRangeEvent(id)`
-- `KeyMapping(String, InputConstants.Type, int, KeyMapping.Category)` –
-  **InputConstants.Type.KEYSYM existiert in 26.3 nicht mehr**, stattdessen
-  `Type.KEYBOARD`; Kategorie ist jetzt ein Enum-Objekt, kein String.
-- Commands: `net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback`
-  ist unverändert vorhanden (`ClientCommands.literal(...)`).
+| Yarn / Fabric (1.21.11) | 26.x |
+| --- | --- |
+| `PositionedSoundInstance.ui(event, pitch)` | `SimpleSoundInstance.forUI(event, pitch)` |
+| `SoundEvent.of(id)` | `SoundEvent.createVariableRangeEvent(id)` |
+| `KeyBindingHelper.registerKeyBinding(...)` | `KeyMappingHelper.registerKeyMapping(...)` (`net.fabricmc.fabric.api.client.keymapping.v1`) |
+| `KeyBinding.Category.create(id)` | `KeyMapping.Category.MISC` (weitere Konstanten vorhanden) |
+| `keyBinding.wasPressed()` | `keyMapping.consumeClick()` |
+| `ClientCommandManager.literal(...)` | `ClientCommands.literal(...)` |
 
-## Nächste Schritte
+`InputConstants.Type` heißt in 26.2 `KEYSYM`, ab 26.3 `KEYBOARD` (GLFW ist im
+26.3-Client nicht mehr im Classpath). `mod26` sucht den Namen deshalb zur
+Laufzeit und benutzt den GLFW-Code 71 für `G`.
 
-1. `mod26/src/main/java/com/gorgiibot/**` aus `mod/src/main/java` erzeugen und
-   die Tabellen oben anwenden (`ChatLine`, `Participant`, `GorgiiConfig`,
-   `GiveawayState`, `TwitchIrcClient` sind reines Java und laufen unverändert).
-2. Render-Aufrufe in `GuiUtil`, `GiveawayScreen`, `RouletteView`,
-   `WheelRenderer`, `WinnerScreen`, `SettingsScreen` umstellen.
-3. Sound-, Keybinding- und Textur-Registrierung anpassen.
-4. CI grün bekommen (Jobs heißen „Port in Arbeit“ und blockieren das Release
-   nicht, bis sie laufen).
+## Quellen
+
+- Fabric: <https://fabricmc.net/2026/03/14/261.html> (unobfuskiert, Loom ohne Remap)
+- Fabric: <https://docs.fabricmc.net/develop/porting/mappings/>
+- Mojang: <https://minecraft.net/en-us/article/minecraft-new-version-numbering-system>
