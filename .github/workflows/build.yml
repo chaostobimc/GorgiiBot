@@ -89,7 +89,10 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add ci
           git commit -m "ci: Build-Fehler MC ${{ matrix.mc }} [skip ci]" || exit 0
-          git push || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash || true
+            git push && break || sleep 6
+          done || exit 0
 
       - name: API-Info (nur bei Fehlschlag)
         if: failure() || matrix.experimental == true
@@ -110,22 +113,29 @@ jobs:
               unzip -l "$jar" | awk '{print $4}' | grep '\.class$' | grep -E 'Graphics|RenderState|render/state' | head -60
               echo
               echo "## javap"
-              for cls in com.mojang.blaze3d.platform.NativeImage com.mojang.blaze3d.platform.InputConstants\$Type net.minecraft.client.KeyMapping\$Category net.minecraft.client.renderer.texture.TextureManager; do
+              CP=$(find ~/.gradle/caches "${{ matrix.dir }}/.gradle" -name '*.jar' 2>/dev/null | grep -v sources | tr '\n' ':')
+              for cls in com.mojang.blaze3d.platform.InputConstants net.minecraft.client.KeyMapping \
+                         net.minecraft.client.KeyMapping\$Category net.minecraft.client.Minecraft \
+                         net.minecraft.client.gui.GuiGraphicsExtractor net.minecraft.client.gui.Font \
+                         net.minecraft.client.gui.screens.Screen net.minecraft.client.gui.components.EditBox \
+                         net.minecraft.client.gui.components.Button com.mojang.blaze3d.platform.NativeImage ; do
                 echo "### $cls"
-                javap -public -classpath "$jar" "$cls" 2>&1 | head -70
+                javap -public -classpath "$CP" "$cls" 2>&1 | head -120
               done
-              echo "### Fabric-API: Keybinding"
-              for j in $(find ~/.gradle/caches -name 'fabric-api-*.jar' -o -name 'fabric-key*.jar' -o -name 'fabric-client-tags-api*.jar' 2>/dev/null | head -6); do
+              echo "### Fabric-API: Keymapping"
+              for j in $(find ~/.gradle/caches -name 'fabric-api*.jar' -o -name 'fabric-key*.jar' 2>/dev/null | head -8); do
                 echo "-- $(basename "$j")"
-                unzip -l "$j" 2>/dev/null | awk '{print $4}' | grep -E 'keybinding|KeyBinding|KeyMapping' | head -10
+                unzip -l "$j" 2>/dev/null | awk '{print $4}' | grep -iE 'keymapping|keybinding|ClientCommands\.class' | head -12
               done
-            done
           } > "$OUT"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add ci
           git commit -m "ci: API-Info MC ${{ matrix.mc }} [skip ci]" || exit 0
-          git push || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash || true
+            git push && break || sleep 6
+          done || exit 0
 
       - name: JARs einsammeln
         run: |
