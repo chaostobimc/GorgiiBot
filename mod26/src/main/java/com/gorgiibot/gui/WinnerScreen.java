@@ -82,7 +82,7 @@ public class WinnerScreen extends Screen {
 
     private void drawAgain() {
         if (minecraft != null) {
-            minecraft.setScreen(new GiveawayScreen(true, false));
+            minecraft.gui.setScreen(new GiveawayScreen(true, false));
         }
     }
 
@@ -98,7 +98,7 @@ public class WinnerScreen extends Screen {
 
     private void back() {
         if (minecraft != null) {
-            minecraft.setScreen(new GiveawayScreen());
+            minecraft.gui.setScreen(new GiveawayScreen());
         }
     }
 
@@ -120,7 +120,7 @@ public class WinnerScreen extends Screen {
         rerollStarted = true;
         state.endClaim();
         if (minecraft != null) {
-            minecraft.setScreen(new GiveawayScreen(true, true));
+            minecraft.gui.setScreen(new GiveawayScreen(true, true));
         }
     }
 
@@ -231,7 +231,7 @@ public class WinnerScreen extends Screen {
         updateConfetti(context);
 
         // Auto-Reroll erst am Ende, damit der Frame noch vollständig gezeichnet wird
-        if (minecraft.screen == this && !rerollStarted && state.isRerollDue()) {
+        if (minecraft.gui.screen() == this && !rerollStarted && state.isRerollDue()) {
             autoReroll();
         }
     }

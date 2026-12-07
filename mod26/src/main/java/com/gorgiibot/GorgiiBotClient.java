@@ -41,32 +41,32 @@ public class GorgiiBotClient implements ClientModInitializer {
                 ClientCommands.literal("giveaway")
                         .executes(context -> {
                             Minecraft client = context.getSource().getClient();
-                            client.execute(() -> client.setScreen(new GiveawayScreen()));
+                            client.execute(() -> client.gui.setScreen(new GiveawayScreen()));
                             return 1;
                         })
                         .then(ClientCommands.literal("rad").executes(context -> {
                             Minecraft client = context.getSource().getClient();
-                            client.execute(() -> client.setScreen(new GiveawayScreen(GiveawayScreen.View.WHEEL)));
+                            client.execute(() -> client.gui.setScreen(new GiveawayScreen(GiveawayScreen.View.WHEEL)));
                             return 1;
                         }))
                         .then(ClientCommands.literal("roulette").executes(context -> {
                             Minecraft client = context.getSource().getClient();
-                            client.execute(() -> client.setScreen(new GiveawayScreen(GiveawayScreen.View.ROULETTE)));
+                            client.execute(() -> client.gui.setScreen(new GiveawayScreen(GiveawayScreen.View.ROULETTE)));
                             return 1;
                         }))
                         .then(ClientCommands.literal("teilnehmer").executes(context -> {
                             Minecraft client = context.getSource().getClient();
-                            client.execute(() -> client.setScreen(new GiveawayScreen(GiveawayScreen.View.PARTICIPANTS)));
+                            client.execute(() -> client.gui.setScreen(new GiveawayScreen(GiveawayScreen.View.PARTICIPANTS)));
                             return 1;
                         }))
                         .then(ClientCommands.literal("gesperrt").executes(context -> {
                             Minecraft client = context.getSource().getClient();
-                            client.execute(() -> client.setScreen(new GiveawayScreen(GiveawayScreen.View.BANNED)));
+                            client.execute(() -> client.gui.setScreen(new GiveawayScreen(GiveawayScreen.View.BANNED)));
                             return 1;
                         }))
                         .then(ClientCommands.literal("einstellungen").executes(context -> {
                             Minecraft client = context.getSource().getClient();
-                            client.execute(() -> client.setScreen(new GiveawayScreen(GiveawayScreen.View.SETTINGS)));
+                            client.execute(() -> client.gui.setScreen(new GiveawayScreen(GiveawayScreen.View.SETTINGS)));
                             return 1;
                         }))));
     }
@@ -90,11 +90,11 @@ public class GorgiiBotClient implements ClientModInitializer {
     }
 
     private void handleOpenKey(Minecraft client) {
-        if (client.screen == null) {
-            client.setScreen(new GiveawayScreen());
-        } else if (client.screen instanceof GiveawayScreen screen
+        if (client.gui.screen() == null) {
+            client.gui.setScreen(new GiveawayScreen());
+        } else if (client.gui.screen() instanceof GiveawayScreen screen
                 && !(screen.getFocused() instanceof EditBox)) {
-            client.setScreen(null);
+            client.gui.setScreen(null);
         }
     }
 }

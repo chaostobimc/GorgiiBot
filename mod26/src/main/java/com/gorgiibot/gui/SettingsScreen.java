@@ -23,7 +23,7 @@ public class SettingsScreen extends Screen {
     @Override
     protected void init() {
         if (minecraft != null) {
-            minecraft.setScreen(new GiveawayScreen(GiveawayScreen.View.SETTINGS));
+            minecraft.gui.setScreen(new GiveawayScreen(GiveawayScreen.View.SETTINGS));
         }
     }
 
@@ -53,7 +53,7 @@ public class SettingsScreen extends Screen {
             state.twitch.connect(state.config.channel);
         }
         if (minecraft != null) {
-            minecraft.setScreen(backToGiveaway ? new GiveawayScreen() : null);
+            minecraft.gui.setScreen(backToGiveaway ? new GiveawayScreen() : null);
         }
     }
 

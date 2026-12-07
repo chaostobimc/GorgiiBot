@@ -480,7 +480,7 @@ public class GiveawayScreen extends Screen {
     private void closeScreen() {
         saveSettings();
         if (minecraft != null) {
-            minecraft.setScreen(null);
+            minecraft.gui.setScreen(null);
         }
     }
 
@@ -559,7 +559,7 @@ public class GiveawayScreen extends Screen {
         state.startClaim(winner, nextIsReroll);
         nextIsReroll = false;
         if (minecraft != null) {
-            minecraft.setScreen(new WinnerScreen(winner));
+            minecraft.gui.setScreen(new WinnerScreen(winner));
         }
     }
 
@@ -780,7 +780,7 @@ public class GiveawayScreen extends Screen {
             }
         }
 
-        if (minecraft.screen != this) {
+        if (minecraft.gui.screen() != this) {
             return;
         }
         state.avatars.prefetchParticipants(pool);
@@ -807,7 +807,7 @@ public class GiveawayScreen extends Screen {
             case SETTINGS -> drawSettings(context);
         }
 
-        if (minecraft.screen != this) {
+        if (minecraft.gui.screen() != this) {
             return;
         }
         super.extractRenderState(context, mouseX, mouseY, delta);
