@@ -62,9 +62,18 @@ jobs:
         id: build
         working-directory: ${{ matrix.dir }}
         run: |
+          # Maven Central drosselt gelegentlich (HTTP 429). Deshalb Retries.
           set +e
-          ./gradlew build --no-daemon --stacktrace ${{ matrix.args }} 2>&1 | tee ../build.log
-          status=${PIPESTATUS[0]}
+          for attempt in 1 2 3; do
+            ./gradlew build --no-daemon --stacktrace \
+              -Dorg.gradle.internal.repository.max.retries=6 \
+              -Dorg.gradle.internal.repository.initial.backoff=2000 \
+              ${{ matrix.args }} 2>&1 | tee ../build.log
+            status=${PIPESTATUS[0]}
+            [ "$status" -eq 0 ] && break
+            echo "Versuch $attempt fehlgeschlagen, neuer Versuch in 20s"
+            sleep 20
+          done
           exit $status
 
       - name: Fehler-Log ablegen
