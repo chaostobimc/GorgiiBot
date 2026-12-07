@@ -1,0 +1,247 @@
+# Build-Fehler MC 26.3
+
+```
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/GiveawayScreen.java:783: error: cannot find symbol
+          if (minecraft.screen != this) {
+                       ^
+    symbol:   variable screen
+    location: variable minecraft of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/GiveawayScreen.java:810: error: cannot find symbol
+          if (minecraft.screen != this) {
+                       ^
+    symbol:   variable screen
+    location: variable minecraft of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/WinnerScreen.java:234: error: cannot find symbol
+          if (minecraft.screen == this && !rerollStarted && state.isRerollDue()) {
+                       ^
+    symbol:   variable screen
+    location: variable minecraft of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:93: error: cannot find symbol
+          if (client.screen == null) {
+                    ^
+    symbol:   variable screen
+    location: variable client of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:95: error: cannot find symbol
+          } else if (client.screen instanceof GiveawayScreen screen
+                           ^
+    symbol:   variable screen
+    location: variable client of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/GiveawayScreen.java:483: error: cannot find symbol
+              minecraft.setScreen(null);
+                       ^
+    symbol:   method setScreen(<null>)
+    location: variable minecraft of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/GiveawayScreen.java:562: error: cannot find symbol
+              minecraft.setScreen(new WinnerScreen(winner));
+                       ^
+    symbol:   method setScreen(WinnerScreen)
+    location: variable minecraft of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/WinnerScreen.java:85: error: cannot find symbol
+              minecraft.setScreen(new GiveawayScreen(true, false));
+                       ^
+    symbol:   method setScreen(GiveawayScreen)
+    location: variable minecraft of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/WinnerScreen.java:101: error: cannot find symbol
+              minecraft.setScreen(new GiveawayScreen());
+                       ^
+    symbol:   method setScreen(GiveawayScreen)
+    location: variable minecraft of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/WinnerScreen.java:123: error: cannot find symbol
+              minecraft.setScreen(new GiveawayScreen(true, true));
+                       ^
+    symbol:   method setScreen(GiveawayScreen)
+    location: variable minecraft of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/SettingsScreen.java:26: error: cannot find symbol
+              minecraft.setScreen(new GiveawayScreen(GiveawayScreen.View.SETTINGS));
+                       ^
+    symbol:   method setScreen(GiveawayScreen)
+    location: variable minecraft of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/SettingsScreen.java:56: error: cannot find symbol
+              minecraft.setScreen(backToGiveaway ? new GiveawayScreen() : null);
+                       ^
+
+--- Fehler mit Symbol ---
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/GiveawayScreen.java:483: error: cannot find symbol
+  symbol:   method setScreen(<null>)
+  location: variable minecraft of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/GiveawayScreen.java:562: error: cannot find symbol
+  symbol:   method setScreen(WinnerScreen)
+  location: variable minecraft of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/GiveawayScreen.java:783: error: cannot find symbol
+  symbol:   variable screen
+  location: variable minecraft of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/GiveawayScreen.java:810: error: cannot find symbol
+  symbol:   variable screen
+  location: variable minecraft of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/WinnerScreen.java:85: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable minecraft of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/WinnerScreen.java:101: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable minecraft of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/WinnerScreen.java:123: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable minecraft of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/WinnerScreen.java:234: error: cannot find symbol
+  symbol:   variable screen
+  location: variable minecraft of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/SettingsScreen.java:26: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable minecraft of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/SettingsScreen.java:56: error: cannot find symbol
+  symbol:   method setScreen(backToGive[...] null)
+  location: variable minecraft of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:44: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable client of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:49: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable client of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:54: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable client of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:59: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable client of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:64: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable client of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:69: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable client of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:93: error: cannot find symbol
+  symbol:   variable screen
+  location: variable client of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:94: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable client of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:95: error: cannot find symbol
+  symbol:   variable screen
+  location: variable client of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:97: error: cannot find symbol
+  symbol:   method setScreen(<null>)
+  location: variable client of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/GiveawayScreen.java:783: error: cannot find symbol
+    symbol:   variable screen
+    location: variable minecraft of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/GiveawayScreen.java:810: error: cannot find symbol
+    symbol:   variable screen
+    location: variable minecraft of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/WinnerScreen.java:234: error: cannot find symbol
+    symbol:   variable screen
+    location: variable minecraft of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:93: error: cannot find symbol
+    symbol:   variable screen
+    location: variable client of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:95: error: cannot find symbol
+    symbol:   variable screen
+    location: variable client of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/GiveawayScreen.java:483: error: cannot find symbol
+    symbol:   method setScreen(<null>)
+    location: variable minecraft of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/GiveawayScreen.java:562: error: cannot find symbol
+    symbol:   method setScreen(WinnerScreen)
+    location: variable minecraft of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/WinnerScreen.java:85: error: cannot find symbol
+    symbol:   method setScreen(GiveawayScreen)
+    location: variable minecraft of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/WinnerScreen.java:101: error: cannot find symbol
+    symbol:   method setScreen(GiveawayScreen)
+    location: variable minecraft of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/WinnerScreen.java:123: error: cannot find symbol
+    symbol:   method setScreen(GiveawayScreen)
+    location: variable minecraft of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/SettingsScreen.java:26: error: cannot find symbol
+    symbol:   method setScreen(GiveawayScreen)
+    location: variable minecraft of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/SettingsScreen.java:56: error: cannot find symbol
+    symbol:   method setScreen(backToGive[...] null)
+    location: variable minecraft of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:44: error: cannot find symbol
+    symbol:   method setScreen(GiveawayScreen)
+    location: variable client of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:49: error: cannot find symbol
+    symbol:   method setScreen(GiveawayScreen)
+    location: variable client of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:54: error: cannot find symbol
+    symbol:   method setScreen(GiveawayScreen)
+    location: variable client of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:59: error: cannot find symbol
+    symbol:   method setScreen(GiveawayScreen)
+    location: variable client of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:64: error: cannot find symbol
+    symbol:   method setScreen(GiveawayScreen)
+    location: variable client of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:69: error: cannot find symbol
+    symbol:   method setScreen(GiveawayScreen)
+    location: variable client of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:94: error: cannot find symbol
+    symbol:   method setScreen(GiveawayScreen)
+    location: variable client of type Minecraft
+  /home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:97: error: cannot find symbol
+    symbol:   method setScreen(<null>)
+    location: variable client of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/GiveawayScreen.java:483: error: cannot find symbol
+  symbol:   method setScreen(<null>)
+  location: variable minecraft of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/GiveawayScreen.java:562: error: cannot find symbol
+  symbol:   method setScreen(WinnerScreen)
+  location: variable minecraft of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/GiveawayScreen.java:783: error: cannot find symbol
+  symbol:   variable screen
+  location: variable minecraft of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/GiveawayScreen.java:810: error: cannot find symbol
+  symbol:   variable screen
+  location: variable minecraft of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/WinnerScreen.java:85: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable minecraft of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/WinnerScreen.java:101: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable minecraft of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/WinnerScreen.java:123: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable minecraft of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/WinnerScreen.java:234: error: cannot find symbol
+  symbol:   variable screen
+  location: variable minecraft of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/SettingsScreen.java:26: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable minecraft of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/gui/SettingsScreen.java:56: error: cannot find symbol
+  symbol:   method setScreen(backToGive[...] null)
+  location: variable minecraft of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:44: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable client of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:49: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable client of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:54: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable client of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:59: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable client of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:64: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable client of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:69: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable client of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:93: error: cannot find symbol
+  symbol:   variable screen
+  location: variable client of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:94: error: cannot find symbol
+  symbol:   method setScreen(GiveawayScreen)
+  location: variable client of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:95: error: cannot find symbol
+  symbol:   variable screen
+  location: variable client of type Minecraft
+/home/runner/work/GorgiiBot/GorgiiBot/mod26/src/main/java/com/gorgiibot/GorgiiBotClient.java:97: error: cannot find symbol
+  symbol:   method setScreen(<null>)
+  location: variable client of type Minecraft
+```
