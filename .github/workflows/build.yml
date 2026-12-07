@@ -1,0 +1,112 @@
+name: Build & Release
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (MC ${{ matrix.mc }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # 1.21.11 ist die letzte obfuskierte Version -> Yarn + remapping Loom.
+          - mc: '1.21.11'
+            java: '21'
+            dir: 'mod'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java ${{ matrix.java }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - name: Gradle cachen
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ matrix.dir }}-${{ hashFiles(format('{0}/gradle.properties', matrix.dir), format('{0}/gradle/wrapper/gradle-wrapper.properties', matrix.dir)) }}
+          restore-keys: gradle-${{ matrix.dir }}-
+
+      - name: chmod gradlew
+        run: chmod +x gradlew
+        working-directory: ${{ matrix.dir }}
+
+      - name: Build
+        run: ./gradlew build --no-daemon --stacktrace
+        working-directory: ${{ matrix.dir }}
+
+      - name: JARs einsammeln
+        run: |
+          mkdir -p release
+          # Nur die installierbaren Mod-Jars (keine -sources, keine -dev)
+          find "${{ matrix.dir }}/build/libs" -name '*.jar' \
+            ! -name '*-sources.jar' ! -name '*-dev.jar' ! -name '*-javadoc.jar' \
+            -exec cp {} release/ \;
+          ls -l release
+
+      - name: Artifact hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: gorgiibot-mc${{ matrix.mc }}
+          path: release/*.jar
+          if-no-files-found: error
+
+  release:
+    name: Release veröffentlichen
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Mod-Version lesen
+        id: version
+        run: |
+          VERSION=$(grep -E '^version=' mod/gradle.properties | head -n1 | cut -d= -f2 | tr -d '[:space:]')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Artifacts herunterladen
+        uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: Release aktualisieren
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: GorgiiBot ${{ steps.version.outputs.version }}
+          body: |
+            Automatisch gebaut aus `${{ github.sha }}`.
+
+            Enthaltene Dateien (Version am Ende des Dateinamens):
+
+            | Datei | Minecraft |
+            | --- | --- |
+            | `gorgiibot-*.jar` | siehe Suffix `+mc<Version>` |
+
+            Installation: Fabric Loader + Fabric API für die passende
+            Minecraft-Version installieren, Jar in den `mods`-Ordner legen.
+          files: release/*.jar
+          fail_on_unmatched_files: false
+          make_latest: true
+          prerelease: false
