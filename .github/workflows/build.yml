@@ -72,7 +72,7 @@ jobs:
           exit $status
 
       - name: Fehler-Log ablegen
-        if: failure()
+        if: failure() || matrix.experimental == true
         run: |
           mkdir -p ci
           {
@@ -92,7 +92,7 @@ jobs:
           git push || exit 0
 
       - name: API-Info (nur bei Fehlschlag)
-        if: failure()
+        if: failure() || matrix.experimental == true
         run: |
           OUT="ci/api-${{ matrix.mc }}.txt"
           {
@@ -110,9 +110,13 @@ jobs:
               unzip -l "$jar" | awk '{print $4}' | grep '\.class$' | grep -E 'Graphics|RenderState|render/state' | head -60
               echo
               echo "## javap"
-              for cls in net.minecraft.client.gui.screens.Screen net.minecraft.client.gui.components.Button net.minecraft.client.gui.components.EditBox net.minecraft.resources.Identifier; do
+              for cls in net.minecraft.client.gui.GuiGraphicsExtractor net.minecraft.client.gui.Font net.minecraft.client.gui.components.AbstractWidget net.minecraft.client.Minecraft net.minecraft.client.renderer.texture.DynamicTexture net.minecraft.client.KeyMapping; do
                 echo "### $cls"
-                javap -public -classpath "$jar" "$cls" 2>&1 | head -60
+                javap -public -classpath "$jar" "$cls" 2>&1 | head -70
+              done
+              echo "### fabric keybinding/command API"
+              for j in $(find ~/.gradle/caches -name '*keybinding*.jar' -o -name '*fabric-command-api*.jar' 2>/dev/null | head -4); do
+                unzip -l "$j" | awk '{print $4}' | grep -E 'KeyBinding|KeyMapping|ClientCommand' | head -10
               done
             done
           } > "$OUT"
