@@ -1,10 +1,7 @@
 package com.gorgiibot26;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -69,8 +66,7 @@ public class Probe extends Screen implements ClientModInitializer {
     @SuppressWarnings("unused")
     private void textures() {
         NativeImage image = new NativeImage(NativeImage.Format.RGBA, 8, 8, false);
-        image.setPixelRGBA(0, 0, 0xFFFFFFFF);
-        int color = image.getPixelRGBA(0, 0, 0);
+        int color = image.getWidth();
         Minecraft client = Minecraft.getInstance();
         DynamicTexture texture = new DynamicTexture(() -> "gorgiibot", image);
         Identifier id = Identifier.fromNamespaceAndPath("gorgiibot", "probe");
@@ -90,8 +86,5 @@ public class Probe extends Screen implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        KeyMapping mapping = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.gorgiibot.giveaway",
-                InputConstants.Type.KEYSYM, 71, KeyMapping.Category.MISC));
-        String ignored = mapping.getName();
     }
 }

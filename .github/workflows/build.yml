@@ -110,13 +110,14 @@ jobs:
               unzip -l "$jar" | awk '{print $4}' | grep '\.class$' | grep -E 'Graphics|RenderState|render/state' | head -60
               echo
               echo "## javap"
-              for cls in net.minecraft.client.gui.GuiGraphicsExtractor net.minecraft.client.gui.Font net.minecraft.client.gui.components.AbstractWidget net.minecraft.client.Minecraft net.minecraft.client.renderer.texture.DynamicTexture net.minecraft.client.KeyMapping; do
+              for cls in com.mojang.blaze3d.platform.NativeImage com.mojang.blaze3d.platform.InputConstants\$Type net.minecraft.client.KeyMapping\$Category net.minecraft.client.renderer.texture.TextureManager; do
                 echo "### $cls"
                 javap -public -classpath "$jar" "$cls" 2>&1 | head -70
               done
-              echo "### fabric keybinding/command API"
-              for j in $(find ~/.gradle/caches -name '*keybinding*.jar' -o -name '*fabric-command-api*.jar' 2>/dev/null | head -4); do
-                unzip -l "$j" | awk '{print $4}' | grep -E 'KeyBinding|KeyMapping|ClientCommand' | head -10
+              echo "### Fabric-API: Keybinding"
+              for j in $(find ~/.gradle/caches -name 'fabric-api-*.jar' -o -name 'fabric-key*.jar' -o -name 'fabric-client-tags-api*.jar' 2>/dev/null | head -6); do
+                echo "-- $(basename "$j")"
+                unzip -l "$j" 2>/dev/null | awk '{print $4}' | grep -E 'keybinding|KeyBinding|KeyMapping' | head -10
               done
             done
           } > "$OUT"
