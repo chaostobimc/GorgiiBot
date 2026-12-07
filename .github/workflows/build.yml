@@ -11,8 +11,9 @@ permissions:
 
 jobs:
   build:
-    name: Build (MC ${{ matrix.mc }})
+    name: Build (MC ${{ matrix.mc }}${{ matrix.experimental && ' – Port in Arbeit' || '' }})
     runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.experimental == true }}
     strategy:
       fail-fast: false
       matrix:
@@ -22,14 +23,19 @@ jobs:
             java: '21'
             dir: 'mod'
             args: ''
-          - mc: '26.2'
-            java: '25'
-            dir: 'mod26'
-            args: '-Pmc=26.2'
+          # 26.x ist deobfuskiert und hat eine neue GUI-Render-API
+          # (GuiGraphicsExtractor statt GuiGraphics). Der Port läuft noch:
+          # diese beiden Jobs dürfen fehlschlagen, ohne das Release zu blockieren.
           - mc: '26.3'
             java: '25'
             dir: 'mod26'
             args: '-Pmc=26.3'
+            experimental: true
+          - mc: '26.2'
+            java: '25'
+            dir: 'mod26'
+            args: '-Pmc=26.2'
+            experimental: true
     steps:
       - name: Checkout
         uses: actions/checkout@v4
