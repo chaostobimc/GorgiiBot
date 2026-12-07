@@ -85,6 +85,26 @@ jobs:
           git commit -m "ci: Build-Fehler MC ${{ matrix.mc }} [skip ci]" || exit 0
           git push || exit 0
 
+      - name: API-Info (nur bei Fehlschlag)
+        if: failure()
+        run: |
+          OUT="ci/api-${{ matrix.mc }}.txt"
+          {
+            echo "# MC ${{ matrix.mc }} – Klassen im Spiel-Jar"
+            for jar in $(find ~/.gradle/caches "${{ matrix.dir }}/.gradle" -name '*minecraft*.jar' 2>/dev/null | grep -v sources | head -3); do
+              echo
+              echo "## $(basename "$jar")"
+              unzip -l "$jar" 2>/dev/null | awk '{print $4}' | grep '\.class$' | grep -E \
+                '^net/minecraft/client/gui/[A-Za-z]+\.class$|^net/minecraft/client/gui/(screens|components|render)/[A-Za-z]+\.class$|^net/minecraft/client/gui/render/state/[A-Za-z]+\.class$|^net/minecraft/resources/[A-Za-z]+\.class$|^net/minecraft/client/renderer/texture/[A-Za-z]*Texture[A-Za-z]*\.class$|^net/minecraft/client/KeyMapping\.class$|^com/mojang/blaze3d/platform/(InputConstants|NativeImage)[A-Za-z$]*\.class$|^net/minecraft/network/chat/Component\.class$|^net/minecraft/sounds/[A-Za-z]+\.class$|^net/minecraft/client/gui/Font\.class$' \
+                | head -120
+            done
+          } > "$OUT"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ci
+          git commit -m "ci: API-Info MC ${{ matrix.mc }} [skip ci]" || exit 0
+          git push || exit 0
+
       - name: JARs einsammeln
         run: |
           mkdir -p release
