@@ -1,3 +1,5 @@
+# Diagnose-Workflow: schreibt javap-Ausgaben der Minecraft-Klassen nach ci/.
+# Nur noetig, wenn eine neue Minecraft-Version ansteht (siehe mod26/PORTING.md).
 name: API-Info
 
 on:
