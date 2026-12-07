@@ -73,10 +73,10 @@ jobs:
             echo "# Build-Fehler MC ${{ matrix.mc }}"
             echo
             echo '```'
-            grep -E "error:|Fehler:|error;|Could not (resolve|find|download)|What went wrong|Caused by|^\s+> |^\s+\^" build.log | head -n 200
+            awk '/What went wrong/{flag=1} flag{print; n++} n>60{exit}' build.log
             echo
-            echo '--- letzte 120 Zeilen ---'
-            tail -n 120 build.log
+            echo '--- Fehlerzeilen ---'
+            grep -E "error:|Fehler:|error;|^\s+\^" build.log | head -n 120
             echo '```'
           } > "ci/last-build-error-${{ matrix.mc }}.txt"
           git config user.name "github-actions[bot]"
