@@ -1,0 +1,39 @@
+plugins {
+    // 26.x ist deobfuskiert: Loom ohne Remapping, keine Mappings-Zeile.
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+def mcVersion = (findProperty('mc') ?: '26.3').toString()
+def apiVersion = mcVersion == '26.2' ? '0.160.0+26.2' : '0.161.0+26.3'
+
+version = "${project.version}+mc${mcVersion}"
+base {
+    archivesName = "gorgiibot"
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mcVersion}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${apiVersion}"
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "mc", mcVersion
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version, "mc": mcVersion
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}

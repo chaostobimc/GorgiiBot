@@ -21,6 +21,15 @@ jobs:
           - mc: '1.21.11'
             java: '21'
             dir: 'mod'
+            args: ''
+          - mc: '26.2'
+            java: '25'
+            dir: 'mod26'
+            args: '-Pmc=26.2'
+          - mc: '26.3'
+            java: '25'
+            dir: 'mod26'
+            args: '-Pmc=26.3'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -45,7 +54,7 @@ jobs:
         working-directory: ${{ matrix.dir }}
 
       - name: Build
-        run: ./gradlew build --no-daemon --stacktrace
+        run: ./gradlew build --no-daemon --stacktrace ${{ matrix.args }}
         working-directory: ${{ matrix.dir }}
 
       - name: JARs einsammeln
