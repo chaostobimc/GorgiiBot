@@ -1,0 +1,6 @@
+# Build-Fehler MC 26.2
+
+```
+
+--- Fehler mit Symbol ---
+```
