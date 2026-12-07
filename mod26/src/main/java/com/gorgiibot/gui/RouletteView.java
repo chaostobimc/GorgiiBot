@@ -302,7 +302,7 @@ public class RouletteView {
             GuiUtil.drawCenteredText(context, textRenderer, initial, ax + AVATAR / 2,
                     ay + (AVATAR - 8) / 2, 0xFFFFFFFF, true);
         }
-        String name = GuiUtil.plainSubstrByWidth(textRenderer, p.name, CARD_WIDTH - 10);
+        String name = GuiUtil.trim(textRenderer, p.name, CARD_WIDTH - 10);
         int nameColor = p.boosted ? 0xFFFFAA00 : 0xFFFFFFFF;
         GuiUtil.drawCenteredText(context, textRenderer, name, cardX + CARD_WIDTH / 2,
                 cardTop + CARD_HEIGHT - 20, nameColor, false);

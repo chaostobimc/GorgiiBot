@@ -206,7 +206,7 @@ public class WheelRenderer {
             // Gleitkomma-Position: Namen springen nicht von Pixel zu Pixel.
             float px = (float) (centerX + Math.cos(mid) * textRadius);
             float py = (float) (centerY + Math.sin(mid) * textRadius);
-            String name = GuiUtil.plainSubstrByWidth(textRenderer, parts.get(i).name, maxTextWidth);
+            String name = GuiUtil.trim(textRenderer, parts.get(i).name, maxTextWidth);
             int nameWidth = textRenderer.width(name);
             matrices.pushMatrix();
             matrices.translate(px, py);

@@ -479,8 +479,8 @@ public class GiveawayScreen extends Screen {
 
     private void closeScreen() {
         saveSettings();
-        if (client != null) {
-            client.setScreen(null);
+        if (minecraft != null) {
+            minecraft.setScreen(null);
         }
     }
 
@@ -558,8 +558,8 @@ public class GiveawayScreen extends Screen {
     private void showWinner(Participant winner) {
         state.startClaim(winner, nextIsReroll);
         nextIsReroll = false;
-        if (client != null) {
-            client.setScreen(new WinnerScreen(winner));
+        if (minecraft != null) {
+            minecraft.setScreen(new WinnerScreen(winner));
         }
     }
 
@@ -749,7 +749,7 @@ public class GiveawayScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        if (client == null) {
+        if (minecraft == null) {
             return;
         }
         this.lastMouseX = mouseX;
@@ -780,7 +780,7 @@ public class GiveawayScreen extends Screen {
             }
         }
 
-        if (client.screen != this) {
+        if (minecraft.screen != this) {
             return;
         }
         state.avatars.prefetchParticipants(pool);
@@ -807,7 +807,7 @@ public class GiveawayScreen extends Screen {
             case SETTINGS -> drawSettings(context);
         }
 
-        if (client.screen != this) {
+        if (minecraft.screen != this) {
             return;
         }
         super.extractRenderState(context, mouseX, mouseY, delta);
@@ -876,7 +876,7 @@ public class GiveawayScreen extends Screen {
         if (detail.isEmpty() && status == TwitchIrcClient.Status.DISCONNECTED) {
             detail = state.config.channel.isEmpty() ? "kein Kanal" : "#" + state.config.channel;
         }
-        context.text(tr, GuiUtil.plainSubstrByWidth(tr, detail, maxW), tx, ty, GuiUtil.TEXT_FAINT, true);
+        context.text(tr, GuiUtil.trim(tr, detail, maxW), tx, ty, GuiUtil.TEXT_FAINT, true);
         ty += 14;
 
         context.text(tr, "Teilnehmer", tx, ty, GuiUtil.TEXT_DIM, true);
@@ -886,7 +886,7 @@ public class GiveawayScreen extends Screen {
 
         context.text(tr, "Stichwort", tx, ty, GuiUtil.TEXT_DIM, true);
         ty += 11;
-        context.text(tr, GuiUtil.plainSubstrByWidth(tr, state.config.keyword, maxW), tx, ty,
+        context.text(tr, GuiUtil.trim(tr, state.config.keyword, maxW), tx, ty,
                 GuiUtil.TEXT, true);
         ty += 14;
 
@@ -894,7 +894,7 @@ public class GiveawayScreen extends Screen {
         if (last != null && ty < contentY + stageH - 104) {
             context.text(tr, "Zuletzt gewonnen", tx, ty, GuiUtil.TEXT_DIM, true);
             ty += 11;
-            context.text(tr, GuiUtil.plainSubstrByWidth(tr, last.name, maxW), tx, ty, GuiUtil.TEXT, true);
+            context.text(tr, GuiUtil.trim(tr, last.name, maxW), tx, ty, GuiUtil.TEXT, true);
         }
     }
 
@@ -919,7 +919,7 @@ public class GiveawayScreen extends Screen {
             statusColor = GuiUtil.TEXT;
         }
         String left = (state.isRerollClaim() ? "Reroll: " : "") + statusText + "  @" + winner.name;
-        context.text(tr, GuiUtil.plainSubstrByWidth(tr, left, w - 70), x + 6, y + 4, statusColor, true);
+        context.text(tr, GuiUtil.trim(tr, left, w - 70), x + 6, y + 4, statusColor, true);
         long remain = state.claimRemainMs();
         long total = state.claimTotalMs();
         String right = state.isClaimPending() ? ((remain + 999) / 1000) + " s"
@@ -982,9 +982,9 @@ public class GiveawayScreen extends Screen {
             drawAvatar(context, tr, p.lower, p.name, p.color, contentX + 3, ry + 3, 16);
             String badge = p.boosted ? " [SUB]" : "";
             String name = p.name + badge;
-            context.text(tr, GuiUtil.plainSubstrByWidth(tr, name, textW), contentX + 22, ry + 3,
+            context.text(tr, GuiUtil.trim(tr, name, textW), contentX + 22, ry + 3,
                     p.color, true);
-            context.text(tr, GuiUtil.plainSubstrByWidth(tr, "@" + p.lower, textW), contentX + 22, ry + 12,
+            context.text(tr, GuiUtil.trim(tr, "@" + p.lower, textW), contentX + 22, ry + 12,
                     GuiUtil.TEXT_FAINT, true);
         }
 
@@ -1037,9 +1037,9 @@ public class GiveawayScreen extends Screen {
 
             int color = GiveawayState.fallbackColor(e.lower());
             drawAvatar(context, tr, e.lower(), e.display(), color, contentX + 3, ry + 3, 16);
-            context.text(tr, GuiUtil.plainSubstrByWidth(tr, e.display(), textW), contentX + 22, ry + 3,
+            context.text(tr, GuiUtil.trim(tr, e.display(), textW), contentX + 22, ry + 3,
                     GuiUtil.TEXT, true);
-            context.text(tr, GuiUtil.plainSubstrByWidth(tr, "@" + e.lower(), textW), contentX + 22,
+            context.text(tr, GuiUtil.trim(tr, "@" + e.lower(), textW), contentX + 22,
                     ry + 12, GuiUtil.TEXT_FAINT, true);
         }
 

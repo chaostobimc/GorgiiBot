@@ -38,7 +38,7 @@ public final class GuiUtil {
     public static final int BACKDROP = 0xC0101010;
 
     /** Kürzt Text mit „…“ auf die maximale Pixelbreite. */
-    public static String trimToWidth(Font font, String text, int maxWidth) {
+    public static String trim(Font font, String text, int maxWidth) {
         if (text == null) {
             return "";
         }

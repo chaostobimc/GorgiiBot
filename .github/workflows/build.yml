@@ -81,8 +81,8 @@ jobs:
             echo '```'
             awk '/What went wrong/{flag=1} flag{print; n++} n>60{exit}' build.log
             echo
-            echo '--- Fehlerzeilen ---'
-            grep -E "error:|Fehler:|error;|^\s+\^" build.log | head -n 120
+            echo '--- Fehler mit Symbol ---'
+            grep -E "error:|symbol:|location:|required:|found:" build.log | head -n 200
             echo '```'
           } > "ci/last-build-error-${{ matrix.mc }}.txt"
           git config user.name "github-actions[bot]"

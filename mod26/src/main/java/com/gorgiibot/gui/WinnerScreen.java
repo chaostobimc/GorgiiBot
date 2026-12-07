@@ -81,8 +81,8 @@ public class WinnerScreen extends Screen {
     }
 
     private void drawAgain() {
-        if (client != null) {
-            client.setScreen(new GiveawayScreen(true, false));
+        if (minecraft != null) {
+            minecraft.setScreen(new GiveawayScreen(true, false));
         }
     }
 
@@ -97,8 +97,8 @@ public class WinnerScreen extends Screen {
     }
 
     private void back() {
-        if (client != null) {
-            client.setScreen(new GiveawayScreen());
+        if (minecraft != null) {
+            minecraft.setScreen(new GiveawayScreen());
         }
     }
 
@@ -119,14 +119,14 @@ public class WinnerScreen extends Screen {
         }
         rerollStarted = true;
         state.endClaim();
-        if (client != null) {
-            client.setScreen(new GiveawayScreen(true, true));
+        if (minecraft != null) {
+            minecraft.setScreen(new GiveawayScreen(true, true));
         }
     }
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        if (client == null) {
+        if (minecraft == null) {
             return;
         }
         // Live-Chat: neue Nachrichten des Gewinners sofort übernehmen
@@ -168,7 +168,7 @@ public class WinnerScreen extends Screen {
         }
         GuiUtil.fillBorder(context, ax, ay, ax + avatarSize, ay + avatarSize, 0xFF202020);
 
-        GuiUtil.drawCenteredText(context, tr, GuiUtil.plainSubstrByWidth(tr, winner.name, pw - 40),
+        GuiUtil.drawCenteredText(context, tr, GuiUtil.trim(tr, winner.name, pw - 40),
                 px + pw / 2, ay + avatarSize + 6, GuiUtil.TEXT, true);
 
         // ---- Bestätigungs-Status ----
@@ -190,7 +190,7 @@ public class WinnerScreen extends Screen {
             status = "Beendet";
             statusColor = GuiUtil.TEXT_DIM;
         }
-        GuiUtil.drawCenteredText(context, tr, GuiUtil.plainSubstrByWidth(tr, status, pw - 24),
+        GuiUtil.drawCenteredText(context, tr, GuiUtil.trim(tr, status, pw - 24),
                 px + pw / 2, py + 122, statusColor, true);
 
         long remain = state.claimRemainMs();
@@ -220,7 +220,7 @@ public class WinnerScreen extends Screen {
             for (int i = start; i < history.size(); i++) {
                 ChatLine line = history.get(i);
                 String row = line.displayName() + ": " + line.text();
-                context.text(tr, GuiUtil.plainSubstrByWidth(tr, row, pw - 40), px + 20, hy,
+                context.text(tr, GuiUtil.trim(tr, row, pw - 40), px + 20, hy,
                         i == history.size() - 1 ? GuiUtil.TEXT : GuiUtil.TEXT_DIM, true);
                 hy += 11;
             }
@@ -231,7 +231,7 @@ public class WinnerScreen extends Screen {
         updateConfetti(context);
 
         // Auto-Reroll erst am Ende, damit der Frame noch vollständig gezeichnet wird
-        if (client.screen == this && !rerollStarted && state.isRerollDue()) {
+        if (minecraft.screen == this && !rerollStarted && state.isRerollDue()) {
             autoReroll();
         }
     }
