@@ -96,7 +96,9 @@ jobs:
 
       - name: API-Info (nur bei Fehlschlag)
         if: failure() || matrix.experimental == true
+        continue-on-error: true
         run: |
+          set +e
           OUT="ci/api-${{ matrix.mc }}.txt"
           {
             echo "# MC ${{ matrix.mc }} – Klassen im Spiel-Jar"
