@@ -29,6 +29,24 @@ herunter (Internet nötig, dauert ein paar Minuten).
 
 Zum Testen direkt aus dem Quellcode: `./gradlew runClient`.
 
+## Downloads (automatisch gebaut)
+
+Jeder Push baut die Mod über GitHub Actions und legt sie unter **Releases** ab.
+Die Dateinamen enden mit der Minecraft-Version:
+
+- `gorgiibot-<Modversion>+mc1.21.11.jar` – für Minecraft **1.21.11**
+- `gorgiibot-<Modversion>+mc26.2.jar` / `...+mc26.3.jar` – für **26.2 / 26.3**
+  (in Arbeit, siehe `mod26/PORTING.md`)
+
+## Profilbilder ohne Rate-Limit
+
+- Bis zu **100 Namen pro Request** über `api.ivr.fi` (ein Aufruf statt 100).
+- **URL-Cache** in `config/gorgiibot-avatars.json` – bekannte Namen kosten
+  nach einem Neustart null Requests.
+- **Bild-Cache** in `config/gorgiibot-avatars/*.png` – bereits geladene Bilder
+  kommen von der Platte.
+- Ein einzelner Worker mit festen Pausen, Fallback auf decapi.me.
+
 ## Installieren
 
 1. Fabric Loader für 1.21.11 installieren (https://fabricmc.net/use/).
